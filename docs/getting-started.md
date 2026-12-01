@@ -159,7 +159,7 @@ console.log(auditLog[0]?.action, auditLog[0]?.actor, auditLog[0]?.outcome); // n
 ## See it all working
 
 The repository has a small runnable app, [`examples/notes`](../examples/notes/README.md), with four
-features, an HTTP door, a chat-assistant door and an MCP door, all sharing one pipeline:
+features and four doors (HTTP, command line, chat assistant and MCP), all sharing one pipeline:
 
 ```sh
 git clone https://github.com/garkpit/GarkpitMediator.git

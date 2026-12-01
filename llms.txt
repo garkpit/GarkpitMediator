@@ -10,6 +10,7 @@ Source: https://github.com/garkpit/GarkpitMediator (MIT). There is no npm packag
 - [Commands and Queries](docs/commands-and-queries.md): Request classes, handlers, registering, sending, and the request context that says who is asking.
 - [Behaviors](docs/behaviors.md): The pipeline around every request: the built-in lock, audit and logging behaviors, and how to write your own.
 - [The HTTP envelope and body limits](docs/http.md): ok and fail JSON responses, error codes and statuses, and reading a request body with a size limit.
+- [Command-line tools and background services](docs/command-line.md): The mediator is not only for web apps: the door for a command line, a timer or a queue, and why even a small tool gains from it.
 - [Growing an app with vertical slices](docs/vertical-slices.md): One folder per feature: the layout, the rules, and why a change costs the same at any size.
 - [Working with AI coding agents](docs/ai-coding-agents.md): Why this structure suits coding agents, the snippet for your AGENTS.md, and llms.txt.
 - [The agentic interface](docs/agentic-interface.md): Turn your Commands and Queries into tools for a chat assistant and an MCP server, through the same audited pipeline.
@@ -23,4 +24,4 @@ Source: https://github.com/garkpit/GarkpitMediator (MIT). There is no npm packag
 
 ## Example
 
-- [examples/notes](examples/notes/README.md): a runnable app with four features, an HTTP door, a chat-assistant door and an MCP door sharing one pipeline.
+- [examples/notes](examples/notes/README.md): a runnable app with four features and four doors (HTTP, command line, chat assistant and MCP) sharing one pipeline.

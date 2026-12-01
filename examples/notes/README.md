@@ -1,8 +1,9 @@
 # examples/notes
 
 A small notes app that uses every part of `@garkpit/mediator`: four features as vertical slices, the
-three built-in behaviors, an HTTP door built on the `ok`/`fail` envelope, and two doors for AI (a chat
-assistant and MCP) that send the same Commands and Queries through the same pipeline.
+three built-in behaviors, an HTTP door built on the `ok`/`fail` envelope, a command-line door, and two
+doors for AI (a chat assistant and MCP). All four send the same Commands and Queries through the same
+pipeline.
 
 It stores notes in memory and has no sign-in. It is for reading and running, not for deploying.
 
@@ -17,7 +18,7 @@ bun run example        # a narrated tour in one process; needs no port
 
 The tour creates a note, has two people rename it at the same moment (one gets through, one receives
 `409 MUTEX_HELD`), shows three kinds of failure in the same envelope, lets an assistant read at once and
-propose a change that a person confirms, lets an MCP client create a note, then prints the audit trail:
+propose a change that a person confirms, lets an MCP client create a note, adds one from the command-line door, then prints the audit trail:
 one row per change, saying who made it and by which door.
 
 Other commands:
@@ -25,6 +26,7 @@ Other commands:
 ```sh
 bun examples/notes/main.ts serve --port 4400   # the HTTP door on your own machine
 bun examples/notes/main.ts mcp                 # the MCP door on standard input and output
+bun examples/notes/main.ts note add "Shopping" # the command-line door (notes live in memory: each run starts empty)
 bun examples/notes/main.ts help
 ```
 
@@ -40,7 +42,7 @@ curl -s http://127.0.0.1:4400/notes
 ## What is where
 
 ```tree
-main.ts                          the command line: tour, serve, mcp
+main.ts                          the launcher: tour, serve, mcp, note
 src/
   app.ts                         builds the mediator and behaviors, registers the features
   store.ts                       notes in memory
@@ -52,6 +54,7 @@ src/
     get-note/                    GetNote (Query)
     list-notes/                  ListNotes (Query)
   http/routes.ts                 thin routes: parse, send, ok/fail
+  cli/cli.ts                     the command-line door: parse, send, print, exit code
   agent/
     catalogue.ts                 one tool entry per Command and Query
     assistant.ts                 the chat door: reads run, changes wait for a person

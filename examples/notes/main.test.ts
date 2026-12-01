@@ -17,6 +17,7 @@ test('the tour runs to the end and shows the lock, the envelope, both agent door
   expect(out).toContain('"status":"needs-confirmation"');
   expect(out).toMatch(/ok +note\.rename +by priya +via assistant-chat n1/);
   expect(out).toMatch(/ok +note\.create +by mcp-client via mcp +n2/);
+  expect(out).toMatch(/ok +note\.create +by priya +via command-line +n3/);
 });
 
 test('the command line is friendly: bare run and --help list commands, a typo gets a suggestion', () => {
@@ -26,6 +27,15 @@ test('the command line is friendly: bare run and --help list commands, a typo ge
   const typo = run('tuor');
   expect(typo.code).toBe(2);
   expect(typo.err).toContain('Did you mean "tour"?');
+});
+
+test('the command-line door runs one request and exits with a meaningful code', () => {
+  const added = run('note', 'add', 'Shopping', '--json');
+  expect(added.code).toBe(0);
+  expect(JSON.parse(added.out)).toMatchObject({ id: 'n1', title: 'Shopping' });
+  expect(run('note', 'show', 'n404').code).toBe(1);
+  expect(run('note', 'add').code).toBe(2);
+  expect(run('help', 'note').out).toContain('rename <id> <title>');
 });
 
 test('the MCP door answers over standard input and output, one JSON message per line', async () => {

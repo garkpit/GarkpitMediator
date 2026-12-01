@@ -51,7 +51,7 @@ function llmsIndex(): string {
     '',
     '## Example',
     '',
-    '- [examples/notes](examples/notes/README.md): a runnable app with four features, an HTTP door, a chat-assistant door and an MCP door sharing one pipeline.',
+    '- [examples/notes](examples/notes/README.md): a runnable app with four features and four doors (HTTP, command line, chat assistant and MCP) sharing one pipeline.',
     ''
   ];
   return lines.join('\n');

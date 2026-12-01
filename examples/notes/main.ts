@@ -1,14 +1,17 @@
 #!/usr/bin/env bun
-// The notes example's command line: a narrated tour, a local server, or the MCP door on stdio.
+// The notes example's command line: a narrated tour, a local server, the MCP door on stdio, or the
+// command-line door (`note`), which sends the same Commands and Queries as the others.
 import { AssistantDoor } from './src/agent/assistant';
 import { handleMcpMessage } from './src/agent/mcp';
 import { createApp } from './src/app';
+import { createCli, NOTE_COMMANDS } from './src/cli/cli';
 import { createRoutes } from './src/http/routes';
 
 const COMMANDS = [
   { name: 'tour', usage: 'tour', what: 'Walk through every part in one process and print what happens. Needs no port.', flags: [], example: 'bun run example' },
   { name: 'serve', usage: 'serve [--port <n>]', what: 'Serve the HTTP door on 127.0.0.1 until you press Ctrl-C.', flags: [['--port <n>', 'Port to listen on. Default: the PORT environment variable, else 4400.']], example: 'bun examples/notes/main.ts serve --port 4400' },
   { name: 'mcp', usage: 'mcp', what: 'Speak the MCP door over stdin and stdout, one JSON message per line, for an MCP client to launch.', flags: [], example: 'bun examples/notes/main.ts mcp' },
+  { name: 'note', usage: 'note <add|list|show|rename> [words] [--json]', what: 'Use the command-line door: one Command or Query per run. Notes live in memory, so every run starts empty.', flags: [['--json', 'Print the result as JSON.'], ['--body <text>', 'With add: the text of the note.']], example: 'bun examples/notes/main.ts note add "Shopping" --json' },
   { name: 'help', usage: 'help [command]', what: 'Show this list, or one command in full.', flags: [], example: 'bun examples/notes/main.ts help serve' }
 ] as const;
 
@@ -20,8 +23,9 @@ const accent = (s: string) => (colour ? `\x1b[38;5;173m${s}\x1b[0m` : s);
 function help(name?: string): string {
   const command = COMMANDS.find((c) => c.name === name);
   if (command) {
-    const flags = command.flags.map(([flag, text]) => `  ${flag.padEnd(12)} ${text}`).join('\n');
-    return `${bold(`notes ${command.usage}`)}\n  ${command.what}\n${flags ? `\nFlags\n${flags}\n` : ''}\nExample\n  ${command.example}\n`;
+    const flags = command.flags.map(([flag, text]) => `  ${flag.padEnd(14)} ${text}`).join('\n');
+    const sub = command.name === 'note' ? `\nNote commands\n${NOTE_COMMANDS.map((c) => `  ${c.usage.padEnd(28)} ${c.what}`).join('\n')}\n` : '';
+    return `${bold(`notes ${command.usage}`)}\n  ${command.what}\n${sub}${flags ? `\nFlags\n${flags}\n` : ''}\nExample\n  ${command.example}\n`;
   }
   const rows = COMMANDS.map((c) => `  ${c.name.padEnd(7)} ${c.what}`).join('\n');
   return `${bold('notes')}: the @garkpit/mediator example app\n\nUsage\n  bun examples/notes/main.ts <command>\n\nCommands\n${rows}\n\nRun "help <command>" for flags and an example.\nExit codes: 0 done, 1 failed, 2 usage error.\n`;
@@ -87,6 +91,11 @@ async function tour(): Promise<void> {
   const called = await handleMcpMessage(app, { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'CreateNote', arguments: { title: 'Left by an agent' } } }, { actor: 'mcp-client' });
   console.log(`  ${dim('tools/call CreateNote'.padEnd(34))} ${JSON.stringify(called).replace(/\\n\s*/g, ' ')}`);
 
+  step('A command-line tool uses them too: same requests, no second copy of the logic');
+  const note = createCli(app);
+  console.log(`  ${dim('note add "Call the dentist"'.padEnd(34))} ${(await note(['add', 'Call the dentist'], 'priya')).stdout.trim()}`);
+  console.log(`  ${dim('note list'.padEnd(34))} ${(await note(['list'], 'priya')).stdout.trim().split('\n').join(' | ')}`);
+
   step('Every change, whoever or whatever made it, left one audit row');
   for (const row of app.auditLog) {
     const via = typeof row.details.via === 'string' ? row.details.via : 'http';
@@ -148,6 +157,12 @@ else if (rest.includes('--help') || rest.includes('-h')) process.stdout.write(he
 else if (command === 'tour') await tour();
 else if (command === 'serve') serve(rest);
 else if (command === 'mcp') await mcpOverStdio();
+else if (command === 'note') {
+  const result = await createCli(createApp())(rest, process.env.USER ?? 'local-user');
+  process.stdout.write(result.stdout);
+  process.stderr.write(result.stderr);
+  process.exit(result.exitCode);
+}
 else {
   const hint = closest(command, COMMANDS.map((c) => c.name));
   console.error(`Unknown command "${command}".${hint ? ` Did you mean "${hint}"?` : ''} Run "bun examples/notes/main.ts help" for the list.`);

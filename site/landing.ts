@@ -193,7 +193,7 @@ export function landingBody(input: LandingInput): string {
     <div class="stack">
       <p class="kicker">Try it</p>
       <h2>See it run in a minute.</h2>
-      <p>The repository includes a small notes app: four features, an HTTP door, a chat door and an MCP door on one pipeline. The tour runs in one process and needs no port.</p>
+      <p>The repository includes a small notes app: four features and four doors (HTTP, command line, chat and MCP) on one pipeline. The tour runs in one process and needs no port.</p>
       ${codeBlockHtml('git clone https://github.com/garkpit/GarkpitMediator.git\ncd GarkpitMediator\nbun install\nbun run example', 'sh')}
       <p>On the right is what it printed when this page was built.</p>
     </div>

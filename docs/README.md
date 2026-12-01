@@ -15,19 +15,22 @@ that AI agents can read and operate.
 4. [The HTTP envelope and body limits](http.md): `ok` and `fail` JSON responses, error codes and
    statuses, and reading a request body with a size limit.
 
+5. [Command-line tools and background services](command-line.md): the mediator is not only for web
+   apps: the door for a command line, a timer or a queue, and why even a small tool gains from it.
+
 ## Growing, with people and with AI
 
-5. [Growing an app with vertical slices](vertical-slices.md): one folder per feature: the layout, the
+6. [Growing an app with vertical slices](vertical-slices.md): one folder per feature: the layout, the
    rules, and why a change costs the same at any size.
-6. [Working with AI coding agents](ai-coding-agents.md): why this structure suits coding agents, the
+7. [Working with AI coding agents](ai-coding-agents.md): why this structure suits coding agents, the
    snippet for your `AGENTS.md`, and `llms.txt`.
-7. [The agentic interface](agentic-interface.md): turn your Commands and Queries into tools for a chat
+8. [The agentic interface](agentic-interface.md): turn your Commands and Queries into tools for a chat
    assistant and an MCP server, through the same audited pipeline.
 
 ## Reference
 
-8. [API reference](api-reference.md): every export, checked against the source.
-9. [FAQ and gotchas](faq.md): minifiers and class names, hot reload, locks across servers, browser
+9. [API reference](api-reference.md): every export, checked against the source.
+10. [FAQ and gotchas](faq.md): minifiers and class names, hot reload, locks across servers, browser
    imports, and what the library does not do.
 
 ## Also here

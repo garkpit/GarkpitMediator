@@ -97,7 +97,7 @@ Weekly shop [ "GetNote", "RenameNote" ]
 ```
 
 Want to see a whole app? `bun install && bun run example` runs [`examples/notes`](examples/notes/README.md):
-four features, an HTTP door, a chat-assistant door and an MCP door, one pipeline.
+four features and four doors (HTTP, command line, chat assistant and MCP), one pipeline.
 
 ## What is in the box
 
