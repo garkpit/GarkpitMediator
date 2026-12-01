@@ -1,7 +1,7 @@
 {
   "name": "@garkpit/mediator",
   "version": "0.2.0",
-  "description": "A small, zero-dependency CQRS mediator for TypeScript web apps: Commands, Queries and a pipeline of behaviors.",
+  "description": "A small, zero-dependency CQRS mediator for any TypeScript app (web, command-line or background service): Commands, Queries and a pipeline of behaviors.",
   "license": "MIT",
   "author": "garkpit",
   "repository": {

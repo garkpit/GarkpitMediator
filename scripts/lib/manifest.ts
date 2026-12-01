@@ -11,7 +11,7 @@ export const PROJECT = {
   repoUrl: 'https://github.com/garkpit/GarkpitMediator',
   tagline: 'One front door for every feature.',
   summary:
-    'A small, zero-dependency CQRS mediator for TypeScript web apps. Every feature is a named Command or Query with exactly one handler, sent through one pipeline of shared behaviors (locking, auditing, logging, or your own). The result is a codebase that people and AI coding agents can both find their way around as it grows, and an app whose capabilities can be handed to a chat assistant or an MCP server as tools.'
+    'A small, zero-dependency CQRS mediator for any TypeScript app: a web app, a command-line tool, a background service. Every feature is a named Command or Query with exactly one handler, sent through one pipeline of shared behaviors (locking, auditing, logging, or your own). The result is a codebase that people and AI coding agents can both find their way around as it grows, and an app whose capabilities can be handed to a chat assistant or an MCP server as tools.'
 } as const;
 
 /** The site icon, inline so no page asks the network for one. */

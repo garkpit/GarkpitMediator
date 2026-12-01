@@ -1,7 +1,7 @@
 # GarkpitMediator
 
-**One front door for every feature.** `@garkpit/mediator` is a small CQRS mediator for TypeScript web
-apps. Every feature becomes a named **Command** (it changes something) or **Query** (it reads
+**One front door for every feature.** `@garkpit/mediator` is a small CQRS mediator for any
+TypeScript app: a web app, a command-line tool, a background service. Every feature becomes a named **Command** (it changes something) or **Query** (it reads
 something) with exactly one handler, and every request travels the same pipeline of shared steps:
 locking, an audit record, a log line, or your own.
 
