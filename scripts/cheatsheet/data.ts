@@ -168,7 +168,8 @@ mediator.send(request, {
       title: 'In this repository',
       rows: [
         { name: 'bun run check', text: 'Typecheck, unit tests, example tests, docs check, cheat-sheet drift.' },
-        { name: 'bun run example', text: 'A narrated tour of examples/notes: HTTP, chat and MCP doors on one pipeline.' },
+        { name: 'bun run example', text: 'A narrated tour of examples/notes: HTTP, command-line, chat and MCP doors on one pipeline.' },
+        { name: 'bun run slice help', text: 'The slice generator: writes a Command or Query slice, or create, get, list, update and delete for one kind of thing, with tests.' },
         { name: 'bun run docs', text: 'Regenerate llms.txt, llms-full.txt and the diagrams.' },
         { name: 'bun run cheatsheet', text: 'Regenerate this sheet (Markdown, HTML, PDF).' },
         { name: 'bun run site', text: 'Build the documentation site into dist/site; site:serve previews it.' }
@@ -184,7 +185,9 @@ mediator.send(request, {
     ['Commands and Queries', 'commands-and-queries'],
     ['Behaviors', 'behaviors'],
     ['HTTP envelope', 'http'],
+    ['Command-line tools', 'command-line'],
     ['Vertical slices', 'vertical-slices'],
+    ['Generating slices', 'generating-slices'],
     ['AI coding agents', 'ai-coding-agents'],
     ['Agentic interface', 'agentic-interface'],
     ['API reference', 'api-reference'],

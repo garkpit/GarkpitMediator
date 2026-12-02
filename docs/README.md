@@ -22,15 +22,17 @@ that AI agents can read and operate.
 
 6. [Growing an app with vertical slices](vertical-slices.md): one folder per feature: the layout, the
    rules, and why a change costs the same at any size.
-7. [Working with AI coding agents](ai-coding-agents.md): why this structure suits coding agents, the
+7. [Generating slices](generating-slices.md): a script that writes a slice, or the five usual
+   operations on one kind of thing with tests, the same way every time.
+8. [Working with AI coding agents](ai-coding-agents.md): why this structure suits coding agents, the
    snippet for your `AGENTS.md`, and `llms.txt`.
-8. [The agentic interface](agentic-interface.md): turn your Commands and Queries into tools for a chat
+9. [The agentic interface](agentic-interface.md): turn your Commands and Queries into tools for a chat
    assistant and an MCP server, through the same audited pipeline.
 
 ## Reference
 
-9. [API reference](api-reference.md): every export, checked against the source.
-10. [FAQ and gotchas](faq.md): minifiers and class names, hot reload, locks across servers, browser
+10. [API reference](api-reference.md): every export, checked against the source.
+11. [FAQ and gotchas](faq.md): minifiers and class names, hot reload, locks across servers, browser
    imports, and what the library does not do.
 
 ## Also here

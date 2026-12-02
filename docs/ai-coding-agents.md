@@ -47,7 +47,9 @@ To add or change a feature:
 
 1. Look first. Each feature is a folder at `src/features/<area>/<verb-noun>/`. List them and reuse or
    extend an existing one before creating a new one.
-2. A new feature is a new folder with three files. Copy the nearest existing slice and rename:
+2. A new feature is a new folder with three files. If the mediator's repository is cloned beside
+   this project, generate them (`bun ../GarkpitMediator/generator/cli.ts help`); otherwise copy the
+   nearest existing slice and rename:
    - `VerbNoun.ts`: the request class. It `extends Command<Result>` or `extends Query<Result>`, its
      constructor takes typed, already-valid values, and a static `parse(input: unknown)` validates
      untyped input.

@@ -33,6 +33,8 @@ site. Read `README.md` first; the whole manual in one file is `llms-full.txt`.
 | `docs/images/*.svg` | `site/diagrams.ts` | `bun run docs` |
 | the snippet block in `docs/ai-coding-agents.md` | `docs/snippets/AGENTS.md` | `bun run docs` |
 | `docs/cheatsheet/GarkpitMediator-CheatSheet.{md,html,pdf}` | `scripts/cheatsheet/data.ts` | `bun run cheatsheet` |
+| `examples/tasks/features/` | `generator/templates/` | `bun run slice:examples` |
+| `generator/features/plans/index.ts` | the slice folders beside it | `bun run slice sync plans --root generator/features` |
 | `dist/site/` (not committed) | all of the above, `site/` | `bun run site` |
 
 ## The site
@@ -45,6 +47,14 @@ site. Read `README.md` first; the whole manual in one file is `llms-full.txt`.
   block between `AIRES:START` and `AIRES:END` in `docs/agentic-interface.md`. A test enforces this.
 - `bun scripts/site.ts publish --confirm-public` pushes the built site to the `gh-pages` branch. It
   makes the site public: run it only when the repository owner has said to.
+
+## The generator
+
+`generator/` writes slices from a name (`bun run slice help`; guide: `docs/generating-slices.md`). It is
+a command-line app on the mediator: planning is a Query, writing is a Command, and `door.ts` only parses,
+sends and prints. Templates are pure functions in `generator/templates/`; only `files.ts` touches the
+disk. After changing a template, run `bun run slice:examples`: a test fails until `examples/tasks`
+matches. It is not part of the library, so changing it needs no version bump.
 
 ## The example
 

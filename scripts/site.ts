@@ -126,9 +126,10 @@ interface DocPage {
   sitePath: string;
 }
 
-const NAV_GROUPS: Array<{ label: string; slugs: string[] }> = [
-  { label: 'Start here', slugs: ['getting-started', 'commands-and-queries', 'behaviors', 'http'] },
-  { label: 'Growing, with people and with AI', slugs: ['vertical-slices', 'ai-coding-agents', 'agentic-interface'] },
+/** The sidebar. Every guide in the manifest must be in exactly one group; a test checks it. */
+export const NAV_GROUPS: Array<{ label: string; slugs: string[] }> = [
+  { label: 'Start here', slugs: ['getting-started', 'commands-and-queries', 'behaviors', 'http', 'command-line'] },
+  { label: 'Growing, with people and with AI', slugs: ['vertical-slices', 'generating-slices', 'ai-coding-agents', 'agentic-interface'] },
   { label: 'Reference', slugs: ['api-reference', 'faq'] }
 ];
 

@@ -31,6 +31,7 @@ export const GUIDES: readonly Guide[] = [
   { slug: 'http', title: 'The HTTP envelope and body limits', summary: 'ok and fail JSON responses, error codes and statuses, and reading a request body with a size limit.' },
   { slug: 'command-line', title: 'Command-line tools and background services', summary: 'The mediator is not only for web apps: the door for a command line, a timer or a queue, and why even a small tool gains from it.' },
   { slug: 'vertical-slices', title: 'Growing an app with vertical slices', summary: 'One folder per feature: the layout, the rules, and why a change costs the same at any size.' },
+  { slug: 'generating-slices', title: 'Generating slices', summary: 'A script that writes a slice, or the five usual operations on one kind of thing with tests, the same way every time.' },
   { slug: 'ai-coding-agents', title: 'Working with AI coding agents', summary: 'Why this structure suits coding agents, the snippet for your AGENTS.md, and llms.txt.' },
   { slug: 'agentic-interface', title: 'The agentic interface', summary: 'Turn your Commands and Queries into tools for a chat assistant and an MCP server, through the same audited pipeline.' },
   { slug: 'api-reference', title: 'API reference', summary: 'Every export of @garkpit/mediator and @garkpit/mediator/http, checked against the source.' },

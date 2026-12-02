@@ -110,6 +110,7 @@ four features and four doors (HTTP, command line, chat assistant and MCP), one p
 | `LoggingBehavior` | One line per request with its name, outcome and duration. |
 | `PipelineBehavior` | The interface for your own: permissions, rate limits, timing, anything that should apply to every request. |
 | `@garkpit/mediator/http` | `ok` and `fail` for one JSON response shape, and `readBoundedBody` to refuse oversized request bodies. |
+| `generator/` (in this repository, not in the library) | A script that writes a slice, or create, get, list, update and delete for one kind of thing with tests. See [Generating slices](docs/generating-slices.md). |
 
 ## Documentation
 
@@ -117,11 +118,13 @@ four features and four doors (HTTP, command line, chat assistant and MCP), one p
 2. [Commands and Queries](docs/commands-and-queries.md)
 3. [Behaviors](docs/behaviors.md): the built-in three, and writing your own
 4. [The HTTP envelope and body limits](docs/http.md)
-5. [Growing an app with vertical slices](docs/vertical-slices.md)
-6. [Working with AI coding agents](docs/ai-coding-agents.md)
-7. [The agentic interface](docs/agentic-interface.md): chat and MCP
-8. [API reference](docs/api-reference.md)
-9. [FAQ and gotchas](docs/faq.md)
+5. [Command-line tools and background services](docs/command-line.md)
+6. [Growing an app with vertical slices](docs/vertical-slices.md)
+7. [Generating slices](docs/generating-slices.md): a script that writes them, the same way every time
+8. [Working with AI coding agents](docs/ai-coding-agents.md)
+9. [The agentic interface](docs/agentic-interface.md): chat and MCP
+10. [API reference](docs/api-reference.md)
+11. [FAQ and gotchas](docs/faq.md)
 
 Plus a one-page [cheat sheet](docs/cheatsheet/GarkpitMediator-CheatSheet.md)
 ([PDF](docs/cheatsheet/GarkpitMediator-CheatSheet.pdf)), and [`llms.txt`](llms.txt) for language models.
@@ -161,13 +164,14 @@ Then depend on it as a workspace package (`"@garkpit/mediator": "workspace:*"`).
 bun install
 bun run check      # typecheck, unit tests, the example's tests, the docs check, cheat-sheet drift
 bun run example    # the narrated tour of examples/notes
+bun run slice help # the slice generator
 bun run docs       # regenerate llms.txt, llms-full.txt and the diagrams
 bun run site       # build the documentation site into dist/site
 bun run site:serve # build it and serve it on your own machine
 ```
 
-Nothing under `src/` depends on anything outside it. The docs, example and site tooling use only Bun
-and the TypeScript compiler.
+Nothing under `src/` depends on anything outside it. The docs, examples, generator and site tooling use
+only Bun and the TypeScript compiler.
 
 ## Disclaimer
 

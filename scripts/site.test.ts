@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { GUIDES, REPO } from './lib/manifest';
-import { buildSite } from './site';
+import { buildSite, NAV_GROUPS } from './site';
 
 const out = mkdtempSync(join(tmpdir(), 'mediator-site-'));
 const built = buildSite(out);
@@ -21,6 +21,10 @@ describe('the documentation site', () => {
     ];
     expect(expected.filter((file) => !existsSync(join(out, file)))).toEqual([]);
     expect(built.pages.length).toBe(GUIDES.length + 4);
+  });
+
+  test('the sidebar lists every guide once, in the manifest order, so no guide is left unreachable from it', () => {
+    expect(NAV_GROUPS.flatMap((group) => group.slugs)).toEqual(GUIDES.map((guide) => guide.slug));
   });
 
   test('every internal link and #anchor on every page points at something that exists', () => {

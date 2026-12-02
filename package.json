@@ -86,6 +86,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.repo.json",
     "test": "bun test",
     "example": "bun examples/notes/main.ts tour",
+    "slice": "bun generator/cli.ts",
+    "slice:examples": "bun generator/examples.ts",
     "docs": "bun scripts/docs.ts write",
     "docs:check": "bun scripts/docs.ts check",
     "cheatsheet": "bun scripts/cheatsheet/cli.ts build",

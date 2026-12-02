@@ -223,7 +223,7 @@ export function landingBody(input: LandingInput): string {
     <h2>${COUNT_WORDS[GUIDES.length] ?? String(GUIDES.length)} guides, every sample compiled.</h2>
     <p class="lede">The TypeScript on these pages is checked against the real source on every build, and the API reference is checked export by export. If the code changes and a page does not, the build fails.</p>
   </div>
-  <ol class="guide-list">
+  <ol class="guide-list" style="--guide-rows: ${Math.ceil(GUIDES.length / 2)}">
 ${guides}
   </ol>
   <p class="also">Also: a one-page <a href="docs/cheatsheet/GarkpitMediator-CheatSheet.html">cheat sheet</a> (<a href="docs/cheatsheet/GarkpitMediator-CheatSheet.pdf">PDF</a>), the <a href="docs/example-notes.html">example app</a>, and all ${stats.exports} exports in the <a href="docs/api-reference.html">API reference</a>.</p>
