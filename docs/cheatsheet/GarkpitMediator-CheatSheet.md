@@ -142,7 +142,8 @@ mediator.send(request, {
 | | |
 |---|---|
 | `bun run check` | Typecheck, unit tests, example tests, docs check, cheat-sheet drift. |
-| `bun run example` | A narrated tour of examples/notes: HTTP, chat and MCP doors on one pipeline. |
+| `bun run example` | A narrated tour of examples/notes: HTTP, command-line, chat and MCP doors on one pipeline. |
+| `bun run slice help` | The slice generator: writes a Command or Query slice, or create, get, list, update and delete for one kind of thing, with tests. |
 | `bun run docs` | Regenerate llms.txt, llms-full.txt and the diagrams. |
 | `bun run cheatsheet` | Regenerate this sheet (Markdown, HTML, PDF). |
 | `bun run site` | Build the documentation site into dist/site; site:serve previews it. |
@@ -153,7 +154,9 @@ mediator.send(request, {
 - [Commands and Queries](../commands-and-queries.md)
 - [Behaviors](../behaviors.md)
 - [HTTP envelope](../http.md)
+- [Command-line tools](../command-line.md)
 - [Vertical slices](../vertical-slices.md)
+- [Generating slices](../generating-slices.md)
 - [AI coding agents](../ai-coding-agents.md)
 - [Agentic interface](../agentic-interface.md)
 - [API reference](../api-reference.md)

@@ -759,7 +759,7 @@ html.pk-settled [data-motion], html.pk-settled [data-motion] *, html.pk-settled 
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The example app · GarkpitMediator</title>
-<meta name="description" content="A small notes app that uses every part of @garkpit/mediator: four features as vertical slices, the three built-in behaviors, an HTTP door built on the ok/fail envelope, and two doors for AI (a chat…">
+<meta name="description" content="A small notes app that uses every part of @garkpit/mediator: four features as vertical slices, the three built-in behaviors, an HTTP door built on the ok/fail envelope, a command-line door, and two…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23f1dfd5%22%2F%3E%3Crect%20x%3D%226.5%22%20y%3D%226.5%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%226%22%20fill%3D%22%23e3b29d%22%2F%3E%3Crect%20x%3D%2211.5%22%20y%3D%2211.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23b5502b%22%2F%3E%3C%2Fsvg%3E">
 <style>
 /* GarkpitMediator site: what the kit (site/kit) does not already do. Colours and fonts come only from its tokens. */
@@ -853,10 +853,14 @@ figure > svg.dg { width: 100%; height: auto; padding: clamp(0.5rem, 1.2vw, 1.25r
 .limits dl.facts dd { color: var(--muted); max-width: 72ch; }
 .limits h2 { max-width: 18ch; }
 
-.guide-list { list-style: none; counter-reset: guide; columns: 2 24rem; column-gap: calc(var(--gutter) * 2); }
-.guide-list li { counter-increment: guide; break-inside: avoid; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+/* Two columns, read down then across. A grid, not CSS columns: a grid item is one box in every browser,
+   and the whole row is the link, so a click anywhere on it opens the guide. */
+.guide-list { list-style: none; counter-reset: guide; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--guide-rows, 5), auto); column-gap: calc(var(--gutter) * 2); }
+.guide-list li { counter-increment: guide; position: relative; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
 .guide-list li::before { content: counter(guide); font-family: var(--font-display); font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .guide-list a { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.015em; text-decoration: none; }
+.guide-list a::after { content: ""; position: absolute; inset: 0; }
+.guide-list li:hover a { color: var(--accent-text); }
 .guide-list p { grid-column: 2; color: var(--muted); font-size: var(--step--1); margin-top: 0.2rem; max-width: 60ch; }
 .also { margin-top: var(--space-4); color: var(--muted); }
 footer.colophon p + p { margin-top: var(--space-2); }
@@ -911,6 +915,7 @@ footer.colophon p + p { margin-top: var(--space-2); }
 }
 @media (max-width: 900px) {
   .docs { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-3); }
+  .guide-list { display: block; }
   .docs-nav { position: static; max-height: none; background: var(--surface-alt); border-radius: var(--radius-2); padding: 0; }
   .docs-nav summary { display: block; cursor: pointer; font-weight: 600; padding: 0.8rem 1rem; }
   .docs-nav nav { padding: 0 0.4rem 0.8rem; }
@@ -946,10 +951,11 @@ footer.colophon p + p { margin-top: var(--space-2); }
   </nav>
   <button type="button" data-theme-toggle></button>
 </div></div>
-<main class="docs"><details class="docs-nav" open><summary>Guides</summary><nav aria-label="Guides"><p class="nav-label">Start here</p><ol><li><a href="getting-started.html">Getting started</a></li><li><a href="commands-and-queries.html">Commands and Queries</a></li><li><a href="behaviors.html">Behaviors</a></li><li><a href="http.html">The HTTP envelope and body limits</a></li></ol><p class="nav-label">Growing, with people and with AI</p><ol><li><a href="vertical-slices.html">Growing an app with vertical slices</a></li><li><a href="ai-coding-agents.html">Working with AI coding agents</a></li><li><a href="agentic-interface.html">The agentic interface</a></li></ol><p class="nav-label">Reference</p><ol><li><a href="api-reference.html">API reference</a></li><li><a href="faq.html">FAQ and gotchas</a></li></ol><p class="nav-label">More</p><ol><li><a href="index.html">All guides</a></li><li><a href="example-notes.html" aria-current="page">The example app</a><ul class="on-page"><li><a href="#run-it">Run it</a></li><li><a href="#what-is-where">What is where</a></li><li><a href="#things-to-try">Things to try</a></li><li><a href="#how-far-the-mcp-door-goes">How far the MCP door goes</a></li></ul></li><li><a href="cheatsheet/GarkpitMediator-CheatSheet.html">Cheat sheet</a></li><li><a href="snippets/AGENTS.md">AGENTS.md snippet</a></li></ol></nav></details><article class="prose"><h1 id="examplesnotes">examples/notes</h1>
+<main class="docs"><details class="docs-nav" open><summary>Guides</summary><nav aria-label="Guides"><p class="nav-label">Start here</p><ol><li><a href="getting-started.html">Getting started</a></li><li><a href="commands-and-queries.html">Commands and Queries</a></li><li><a href="behaviors.html">Behaviors</a></li><li><a href="http.html">The HTTP envelope and body limits</a></li><li><a href="command-line.html">Command-line tools and background services</a></li></ol><p class="nav-label">Growing, with people and with AI</p><ol><li><a href="vertical-slices.html">Growing an app with vertical slices</a></li><li><a href="generating-slices.html">Generating slices</a></li><li><a href="ai-coding-agents.html">Working with AI coding agents</a></li><li><a href="agentic-interface.html">The agentic interface</a></li></ol><p class="nav-label">Reference</p><ol><li><a href="api-reference.html">API reference</a></li><li><a href="faq.html">FAQ and gotchas</a></li></ol><p class="nav-label">More</p><ol><li><a href="index.html">All guides</a></li><li><a href="example-notes.html" aria-current="page">The example app</a><ul class="on-page"><li><a href="#run-it">Run it</a></li><li><a href="#what-is-where">What is where</a></li><li><a href="#things-to-try">Things to try</a></li><li><a href="#how-far-the-mcp-door-goes">How far the MCP door goes</a></li></ul></li><li><a href="cheatsheet/GarkpitMediator-CheatSheet.html">Cheat sheet</a></li><li><a href="snippets/AGENTS.md">AGENTS.md snippet</a></li></ol></nav></details><article class="prose"><h1 id="examplesnotes">examples/notes</h1>
 <p>A small notes app that uses every part of <code>@garkpit/mediator</code>: four features as vertical slices, the
-three built-in behaviors, an HTTP door built on the <code>ok</code>/<code>fail</code> envelope, and two doors for AI (a chat
-assistant and MCP) that send the same Commands and Queries through the same pipeline.</p>
+three built-in behaviors, an HTTP door built on the <code>ok</code>/<code>fail</code> envelope, a command-line door, and two
+doors for AI (a chat assistant and MCP). All four send the same Commands and Queries through the same
+pipeline.</p>
 <p>It stores notes in memory and has no sign-in. It is for reading and running, not for deploying.</p>
 <h2 id="run-it">Run it<a class="anchor" href="#run-it" aria-label="Link to this section">#</a></h2>
 <p>From the repository root:</p>
@@ -957,11 +963,12 @@ assistant and MCP) that send the same Commands and Queries through the same pipe
 <span class="tk-f">bun</span> run example        <span class="tk-c"># a narrated tour in one process; needs no port</span></code></pre></div>
 <p>The tour creates a note, has two people rename it at the same moment (one gets through, one receives
 <code>409 MUTEX_HELD</code>), shows three kinds of failure in the same envelope, lets an assistant read at once and
-propose a change that a person confirms, lets an MCP client create a note, then prints the audit trail:
+propose a change that a person confirms, lets an MCP client create a note, adds one from the command-line door, then prints the audit trail:
 one row per change, saying who made it and by which door.</p>
 <p>Other commands:</p>
 <div class="code" data-lang="sh" data-bleed><div class="code-bar"><span class="code-lang">Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div><pre><code><span class="tk-f">bun</span> examples/notes/main.ts serve<span class="tk-n"> --port</span> 4400   <span class="tk-c"># the HTTP door on your own machine</span>
 <span class="tk-f">bun</span> examples/notes/main.ts mcp                 <span class="tk-c"># the MCP door on standard input and output</span>
+<span class="tk-f">bun</span> examples/notes/main.ts note add <span class="tk-s">&quot;Shopping&quot;</span> <span class="tk-c"># the command-line door (notes live in memory: each run starts empty)</span>
 <span class="tk-f">bun</span> examples/notes/main.ts help</code></pre></div>
 <p>With the server running:</p>
 <div class="code" data-lang="sh" data-bleed><div class="code-bar"><span class="code-lang">Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div><pre><code><span class="tk-f">curl</span><span class="tk-n"> -s</span> http://127.0.0.1:4400/capabilities
@@ -969,7 +976,7 @@ one row per change, saying who made it and by which door.</p>
 <span class="tk-f">curl</span><span class="tk-n"> -s</span><span class="tk-n"> -X</span> PATCH http://127.0.0.1:4400/notes/n1<span class="tk-n"> -H</span> <span class="tk-s">'content-type: application/json'</span><span class="tk-n"> -H</span> <span class="tk-s">'x-actor: priya'</span><span class="tk-n"> -d</span> <span class="tk-s">'{&quot;title&quot;:&quot;Groceries&quot;}'</span>
 <span class="tk-f">curl</span><span class="tk-n"> -s</span> http://127.0.0.1:4400/notes</code></pre></div>
 <h2 id="what-is-where">What is where<a class="anchor" href="#what-is-where" aria-label="Link to this section">#</a></h2>
-<div class="code" data-lang="tree" data-bleed><div class="code-bar"><span class="code-lang">Files</span><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div><pre><code>main.ts                          <span class="tk-c">the command line: tour, serve, mcp</span>
+<div class="code" data-lang="tree" data-bleed><div class="code-bar"><span class="code-lang">Files</span><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div><pre><code>main.ts                          <span class="tk-c">the launcher: tour, serve, mcp, note</span>
 <span class="tk-t">src/</span>
   app.ts                         <span class="tk-c">builds the mediator and behaviors, registers the features</span>
   store.ts                       <span class="tk-c">notes in memory</span>
@@ -981,6 +988,7 @@ one row per change, saying who made it and by which door.</p>
     <span class="tk-t">get-note/</span>                    <span class="tk-c">GetNote (Query)</span>
     <span class="tk-t">list-notes/</span>                  <span class="tk-c">ListNotes (Query)</span>
   http/routes.ts                 <span class="tk-c">thin routes: parse, send, ok/fail</span>
+  cli/cli.ts                     <span class="tk-c">the command-line door: parse, send, print, exit code</span>
   <span class="tk-t">agent/</span>
     catalogue.ts                 <span class="tk-c">one tool entry per Command and Query</span>
     assistant.ts                 <span class="tk-c">the chat door: reads run, changes wait for a person</span>
@@ -1006,7 +1014,7 @@ and keep only <code>listTools</code> and <code>callTool</code> from this file. S
 <p class="edit-note">This page is <a href="https://github.com/garkpit/GarkpitMediator/blob/main/examples/notes/README.md">examples/notes/README.md</a> in the repository.</p></article></main>
 <footer class="colophon"><div class="wrap">
   <p>@garkpit/mediator is a small personal project, shared as it is under the <a href="https://github.com/garkpit/GarkpitMediator/blob/main/LICENSE">MIT licence</a>: no warranty, no support and no promise of stability between versions. It is not a product of, or endorsed by, any employer.</p>
-  <p>Built from <code>16ee5f2</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="../llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
+  <p>Built from <code>e66fe87</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="../llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
 </div></footer>
 <script type="application/json" id="page-kit-config" data-page-kit="config">{"direction":"clay","accent":"default","motion":["fade","rise","scale","cascade","count","meter","draw"]}</script>
 <script data-page-kit="runtime">

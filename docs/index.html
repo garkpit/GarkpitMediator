@@ -853,10 +853,14 @@ figure > svg.dg { width: 100%; height: auto; padding: clamp(0.5rem, 1.2vw, 1.25r
 .limits dl.facts dd { color: var(--muted); max-width: 72ch; }
 .limits h2 { max-width: 18ch; }
 
-.guide-list { list-style: none; counter-reset: guide; columns: 2 24rem; column-gap: calc(var(--gutter) * 2); }
-.guide-list li { counter-increment: guide; break-inside: avoid; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+/* Two columns, read down then across. A grid, not CSS columns: a grid item is one box in every browser,
+   and the whole row is the link, so a click anywhere on it opens the guide. */
+.guide-list { list-style: none; counter-reset: guide; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--guide-rows, 5), auto); column-gap: calc(var(--gutter) * 2); }
+.guide-list li { counter-increment: guide; position: relative; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
 .guide-list li::before { content: counter(guide); font-family: var(--font-display); font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .guide-list a { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.015em; text-decoration: none; }
+.guide-list a::after { content: ""; position: absolute; inset: 0; }
+.guide-list li:hover a { color: var(--accent-text); }
 .guide-list p { grid-column: 2; color: var(--muted); font-size: var(--step--1); margin-top: 0.2rem; max-width: 60ch; }
 .also { margin-top: var(--space-4); color: var(--muted); }
 footer.colophon p + p { margin-top: var(--space-2); }
@@ -911,6 +915,7 @@ footer.colophon p + p { margin-top: var(--space-2); }
 }
 @media (max-width: 900px) {
   .docs { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-3); }
+  .guide-list { display: block; }
   .docs-nav { position: static; max-height: none; background: var(--surface-alt); border-radius: var(--radius-2); padding: 0; }
   .docs-nav summary { display: block; cursor: pointer; font-weight: 600; padding: 0.8rem 1rem; }
   .docs-nav nav { padding: 0 0.4rem 0.8rem; }
@@ -946,32 +951,46 @@ footer.colophon p + p { margin-top: var(--space-2); }
   </nav>
   <button type="button" data-theme-toggle></button>
 </div></div>
-<main class="docs"><details class="docs-nav" open><summary>Guides</summary><nav aria-label="Guides"><p class="nav-label">Start here</p><ol><li><a href="getting-started.html">Getting started</a></li><li><a href="commands-and-queries.html">Commands and Queries</a></li><li><a href="behaviors.html">Behaviors</a></li><li><a href="http.html">The HTTP envelope and body limits</a></li></ol><p class="nav-label">Growing, with people and with AI</p><ol><li><a href="vertical-slices.html">Growing an app with vertical slices</a></li><li><a href="ai-coding-agents.html">Working with AI coding agents</a></li><li><a href="agentic-interface.html">The agentic interface</a></li></ol><p class="nav-label">Reference</p><ol><li><a href="api-reference.html">API reference</a></li><li><a href="faq.html">FAQ and gotchas</a></li></ol><p class="nav-label">More</p><ol><li><a href="index.html" aria-current="page">All guides</a><ul class="on-page"><li><a href="#start-here">Start here</a></li><li><a href="#growing-with-people-and-with-ai">Growing, with people and with AI</a></li><li><a href="#reference">Reference</a></li><li><a href="#also-here">Also here</a></li><li><a href="#how-these-docs-stay-true">How these docs stay true</a></li></ul></li><li><a href="example-notes.html">The example app</a></li><li><a href="cheatsheet/GarkpitMediator-CheatSheet.html">Cheat sheet</a></li><li><a href="snippets/AGENTS.md">AGENTS.md snippet</a></li></ol></nav></details><article class="prose"><h1 id="garkpitmediator-documentation">GarkpitMediator documentation</h1>
+<main class="docs"><details class="docs-nav" open><summary>Guides</summary><nav aria-label="Guides"><p class="nav-label">Start here</p><ol><li><a href="getting-started.html">Getting started</a></li><li><a href="commands-and-queries.html">Commands and Queries</a></li><li><a href="behaviors.html">Behaviors</a></li><li><a href="http.html">The HTTP envelope and body limits</a></li><li><a href="command-line.html">Command-line tools and background services</a></li></ol><p class="nav-label">Growing, with people and with AI</p><ol><li><a href="vertical-slices.html">Growing an app with vertical slices</a></li><li><a href="generating-slices.html">Generating slices</a></li><li><a href="ai-coding-agents.html">Working with AI coding agents</a></li><li><a href="agentic-interface.html">The agentic interface</a></li></ol><p class="nav-label">Reference</p><ol><li><a href="api-reference.html">API reference</a></li><li><a href="faq.html">FAQ and gotchas</a></li></ol><p class="nav-label">More</p><ol><li><a href="index.html" aria-current="page">All guides</a><ul class="on-page"><li><a href="#start-here">Start here</a></li><li><a href="#growing-with-people-and-with-ai">Growing, with people and with AI</a></li><li><a href="#reference">Reference</a></li><li><a href="#also-here">Also here</a></li><li><a href="#how-these-docs-stay-true">How these docs stay true</a></li></ul></li><li><a href="example-notes.html">The example app</a></li><li><a href="cheatsheet/GarkpitMediator-CheatSheet.html">Cheat sheet</a></li><li><a href="snippets/AGENTS.md">AGENTS.md snippet</a></li></ol></nav></details><article class="prose"><h1 id="garkpitmediator-documentation">GarkpitMediator documentation</h1>
 <p><code>@garkpit/mediator</code> gives every feature in a TypeScript app one front door: a named Command or Query,
 one handler, and a shared pipeline around it. These guides take you from the first request to an app
 that AI agents can read and operate.</p>
 <h2 id="start-here">Start here<a class="anchor" href="#start-here" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><a href="getting-started.html">Getting started</a>: copy the library in, write your first Command and Query, add
-locking and an audit trail.</li>
-<li><a href="commands-and-queries.html">Commands and Queries</a>: request classes, handlers, registering, sending,
-and the request context that says who is asking.</li>
-<li><a href="behaviors.html">Behaviors</a>: the pipeline around every request: the built-in lock, audit and logging
-behaviors, and how to write your own.</li>
-<li><a href="http.html">The HTTP envelope and body limits</a>: <code>ok</code> and <code>fail</code> JSON responses, error codes and
-statuses, and reading a request body with a size limit.</li>
+<li>
+<p><a href="getting-started.html">Getting started</a>: copy the library in, write your first Command and Query, add
+locking and an audit trail.</p>
+</li>
+<li>
+<p><a href="commands-and-queries.html">Commands and Queries</a>: request classes, handlers, registering, sending,
+and the request context that says who is asking.</p>
+</li>
+<li>
+<p><a href="behaviors.html">Behaviors</a>: the pipeline around every request: the built-in lock, audit and logging
+behaviors, and how to write your own.</p>
+</li>
+<li>
+<p><a href="http.html">The HTTP envelope and body limits</a>: <code>ok</code> and <code>fail</code> JSON responses, error codes and
+statuses, and reading a request body with a size limit.</p>
+</li>
+<li>
+<p><a href="command-line.html">Command-line tools and background services</a>: the mediator is not only for web
+apps: the door for a command line, a timer or a queue, and why even a small tool gains from it.</p>
+</li>
 </ol>
 <h2 id="growing-with-people-and-with-ai">Growing, with people and with AI<a class="anchor" href="#growing-with-people-and-with-ai" aria-label="Link to this section">#</a></h2>
-<ol start="5">
+<ol start="6">
 <li><a href="vertical-slices.html">Growing an app with vertical slices</a>: one folder per feature: the layout, the
 rules, and why a change costs the same at any size.</li>
+<li><a href="generating-slices.html">Generating slices</a>: a script that writes a slice, or the five usual
+operations on one kind of thing with tests, the same way every time.</li>
 <li><a href="ai-coding-agents.html">Working with AI coding agents</a>: why this structure suits coding agents, the
 snippet for your <code>AGENTS.md</code>, and <code>llms.txt</code>.</li>
 <li><a href="agentic-interface.html">The agentic interface</a>: turn your Commands and Queries into tools for a chat
 assistant and an MCP server, through the same audited pipeline.</li>
 </ol>
 <h2 id="reference">Reference<a class="anchor" href="#reference" aria-label="Link to this section">#</a></h2>
-<ol start="8">
+<ol start="10">
 <li><a href="api-reference.html">API reference</a>: every export, checked against the source.</li>
 <li><a href="faq.html">FAQ and gotchas</a>: minifiers and class names, hot reload, locks across servers, browser
 imports, and what the library does not do.</li>
@@ -996,7 +1015,7 @@ fails.</p>
 <nav class="pager" aria-label="More guides"><a href="getting-started.html" data-next><small>Next</small><strong>Getting started</strong></a></nav><p class="edit-note">This page is <a href="https://github.com/garkpit/GarkpitMediator/blob/main/docs/README.md">docs/README.md</a> in the repository, also available as <a href="README.md">plain Markdown</a>.</p></article></main>
 <footer class="colophon"><div class="wrap">
   <p>@garkpit/mediator is a small personal project, shared as it is under the <a href="https://github.com/garkpit/GarkpitMediator/blob/main/LICENSE">MIT licence</a>: no warranty, no support and no promise of stability between versions. It is not a product of, or endorsed by, any employer.</p>
-  <p>Built from <code>16ee5f2</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="../llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
+  <p>Built from <code>e66fe87</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="../llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
 </div></footer>
 <script type="application/json" id="page-kit-config" data-page-kit="config">{"direction":"clay","accent":"default","motion":["fade","rise","scale","cascade","count","meter","draw"]}</script>
 <script data-page-kit="runtime">

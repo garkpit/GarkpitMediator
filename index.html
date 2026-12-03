@@ -759,7 +759,7 @@ html.pk-settled [data-motion], html.pk-settled [data-motion] *, html.pk-settled 
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GarkpitMediator: One front door for every feature.</title>
-<meta name="description" content="A small, zero-dependency CQRS mediator for TypeScript web apps. Every feature is a named Command or Query with exactly one handler, sent through one pipeline of shared behaviors (locking, auditing, logging, or your own). The result is a codebase that people and AI coding agents can both find their way around as it grows, and an app whose capabilities can be handed to a chat assistant or an MCP server as tools.">
+<meta name="description" content="A small, zero-dependency CQRS mediator for any TypeScript app: a web app, a command-line tool, a background service. Every feature is a named Command or Query with exactly one handler, sent through one pipeline of shared behaviors (locking, auditing, logging, or your own). The result is a codebase that people and AI coding agents can both find their way around as it grows, and an app whose capabilities can be handed to a chat assistant or an MCP server as tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%229%22%20fill%3D%22%23f1dfd5%22%2F%3E%3Crect%20x%3D%226.5%22%20y%3D%226.5%22%20width%3D%2219%22%20height%3D%2219%22%20rx%3D%226%22%20fill%3D%22%23e3b29d%22%2F%3E%3Crect%20x%3D%2211.5%22%20y%3D%2211.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23b5502b%22%2F%3E%3C%2Fsvg%3E">
 <style>
 /* GarkpitMediator site: what the kit (site/kit) does not already do. Colours and fonts come only from its tokens. */
@@ -853,10 +853,14 @@ figure > svg.dg { width: 100%; height: auto; padding: clamp(0.5rem, 1.2vw, 1.25r
 .limits dl.facts dd { color: var(--muted); max-width: 72ch; }
 .limits h2 { max-width: 18ch; }
 
-.guide-list { list-style: none; counter-reset: guide; columns: 2 24rem; column-gap: calc(var(--gutter) * 2); }
-.guide-list li { counter-increment: guide; break-inside: avoid; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+/* Two columns, read down then across. A grid, not CSS columns: a grid item is one box in every browser,
+   and the whole row is the link, so a click anywhere on it opens the guide. */
+.guide-list { list-style: none; counter-reset: guide; display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--guide-rows, 5), auto); column-gap: calc(var(--gutter) * 2); }
+.guide-list li { counter-increment: guide; position: relative; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: var(--space-2); border-top: 1px solid var(--line); }
 .guide-list li::before { content: counter(guide); font-family: var(--font-display); font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .guide-list a { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.015em; text-decoration: none; }
+.guide-list a::after { content: ""; position: absolute; inset: 0; }
+.guide-list li:hover a { color: var(--accent-text); }
 .guide-list p { grid-column: 2; color: var(--muted); font-size: var(--step--1); margin-top: 0.2rem; max-width: 60ch; }
 .also { margin-top: var(--space-4); color: var(--muted); }
 footer.colophon p + p { margin-top: var(--space-2); }
@@ -911,6 +915,7 @@ footer.colophon p + p { margin-top: var(--space-2); }
 }
 @media (max-width: 900px) {
   .docs { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-3); }
+  .guide-list { display: block; }
   .docs-nav { position: static; max-height: none; background: var(--surface-alt); border-radius: var(--radius-2); padding: 0; }
   .docs-nav summary { display: block; cursor: pointer; font-weight: 600; padding: 0.8rem 1rem; }
   .docs-nav nav { padding: 0 0.4rem 0.8rem; }
@@ -998,7 +1003,7 @@ mediator<span class="tk-p">.</span><span class="tk-f">register</span><span class
     <div class="stat"><span class="stat-value">0</span><span class="stat-label">runtime dependencies. Nothing to audit, nothing to update.</span></div>
     <div class="stat"><span class="stat-value">1</span><span class="stat-label">handler per request, always. No guessing which code runs.</span></div>
     <div class="stat"><span class="stat-value">785</span><span class="stat-label">lines of library source. You can read all of it in one sitting.</span></div>
-    <div class="stat"><span class="stat-value">62</span><span class="stat-label">tests run on every check: the library's, the example app's and the docs site's.</span></div>
+    <div class="stat"><span class="stat-value">77</span><span class="stat-label">tests run on every check: the library's, the example app's and the docs site's.</span></div>
   </div>
 </div></section>
 
@@ -1112,7 +1117,9 @@ To add or change a feature:
 
 1. Look first. Each feature is a folder at <span class="tk-s">`src/features/&lt;area&gt;/&lt;verb-noun&gt;/`</span>. List them and reuse or
    extend an existing one before creating a new one.
-2. A new feature is a new folder with three files. Copy the nearest existing slice and rename:
+2. A new feature is a new folder with three files. If the mediator's repository is cloned beside
+   this project, generate them (<span class="tk-s">`bun ../GarkpitMediator/generator/cli.ts help`</span>); otherwise copy the
+   nearest existing slice and rename:
    - <span class="tk-s">`VerbNoun.ts`</span>: the request class. It <span class="tk-s">`extends Command&lt;Result&gt;`</span> or <span class="tk-s">`extends Query&lt;Result&gt;`</span>, its
      constructor takes typed, already-valid values, and a static <span class="tk-s">`parse(input: unknown)`</span> validates
      untyped input.
@@ -1212,7 +1219,7 @@ Rules:
     <div class="stack">
       <p class="kicker">Try it</p>
       <h2>See it run in a minute.</h2>
-      <p>The repository includes a small notes app: four features, an HTTP door, a chat door and an MCP door on one pipeline. The tour runs in one process and needs no port.</p>
+      <p>The repository includes a small notes app: four features and four doors (HTTP, command line, chat and MCP) on one pipeline. The tour runs in one process and needs no port.</p>
       <div class="code" data-lang="sh" data-bleed><div class="code-bar"><span class="code-lang">Terminal</span><button class="copy" type="button" data-copy aria-label="Copy this code">Copy</button></div><pre><code><span class="tk-f">git</span> clone https://github.com/garkpit/GarkpitMediator.git
 <span class="tk-f">cd</span> GarkpitMediator
 <span class="tk-f">bun</span> install
@@ -1244,11 +1251,16 @@ Rules:
   tools/list                         CreateNote, GetNote, ListNotes, RenameNote
   tools/call CreateNote              {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;result&quot;:{&quot;content&quot;:[{&quot;typ…
 
+● A command-line tool uses them too: same requests, no second copy of the logic
+  note add &quot;Call the dentist&quot;        n3  Call the dentist
+  note list                          n3  Call the dentist | n2  Left by an agent | n1  …
+
 ● Every change, whoever or whatever made it, left one audit row
   ok   note.create  by priya      via http           n1
   ok   note.rename  by priya      via http           n1
   ok   note.rename  by priya      via assistant-chat n1
   ok   note.create  by mcp-client via mcp            n2
+  ok   note.create  by priya      via command-line   n3
 
 ● And every request, read or write, logged one line
   [mediator] CreateNote ok (…ms)
@@ -1256,7 +1268,9 @@ Rules:
   [mediator] GetNote FAIL (…ms):
   [mediator] ListNotes ok (…ms)
   [mediator] RenameNote ok (…ms)
-  [mediator] CreateNote ok (…ms)</code></pre></div></div>
+  [mediator] CreateNote ok (…ms)
+  [mediator] CreateNote ok (…ms)
+  [mediator] ListNotes ok (…ms)</code></pre></div></div>
   </div>
 </div></section>
 
@@ -1279,15 +1293,17 @@ Rules:
 <section id="guides"><div class="wrap">
   <div class="section-head">
     <p class="kicker">Documentation</p>
-    <h2>Nine guides, every sample compiled.</h2>
+    <h2>Eleven guides, every sample compiled.</h2>
     <p class="lede">The TypeScript on these pages is checked against the real source on every build, and the API reference is checked export by export. If the code changes and a page does not, the build fails.</p>
   </div>
-  <ol class="guide-list">
+  <ol class="guide-list" style="--guide-rows: 6">
 <li><a href="docs/getting-started.html">Getting started</a><p>Copy the library in, write your first Command and Query, add locking and an audit trail.</p></li>
 <li><a href="docs/commands-and-queries.html">Commands and Queries</a><p>Request classes, handlers, registering, sending, and the request context that says who is asking.</p></li>
 <li><a href="docs/behaviors.html">Behaviors</a><p>The pipeline around every request: the built-in lock, audit and logging behaviors, and how to write your own.</p></li>
 <li><a href="docs/http.html">The HTTP envelope and body limits</a><p>ok and fail JSON responses, error codes and statuses, and reading a request body with a size limit.</p></li>
+<li><a href="docs/command-line.html">Command-line tools and background services</a><p>The mediator is not only for web apps: the door for a command line, a timer or a queue, and why even a small tool gains from it.</p></li>
 <li><a href="docs/vertical-slices.html">Growing an app with vertical slices</a><p>One folder per feature: the layout, the rules, and why a change costs the same at any size.</p></li>
+<li><a href="docs/generating-slices.html">Generating slices</a><p>A script that writes a slice, or the five usual operations on one kind of thing with tests, the same way every time.</p></li>
 <li><a href="docs/ai-coding-agents.html">Working with AI coding agents</a><p>Why this structure suits coding agents, the snippet for your AGENTS.md, and llms.txt.</p></li>
 <li><a href="docs/agentic-interface.html">The agentic interface</a><p>Turn your Commands and Queries into tools for a chat assistant and an MCP server, through the same audited pipeline.</p></li>
 <li><a href="docs/api-reference.html">API reference</a><p>Every export of @garkpit/mediator and @garkpit/mediator/http, checked against the source.</p></li>
@@ -1300,7 +1316,7 @@ Rules:
 
 <footer class="colophon"><div class="wrap">
   <p>@garkpit/mediator is a small personal project, shared as it is under the <a href="https://github.com/garkpit/GarkpitMediator/blob/main/LICENSE">MIT licence</a>: no warranty, no support and no promise of stability between versions. It is not a product of, or endorsed by, any employer.</p>
-  <p>Built from <code>16ee5f2</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="./llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
+  <p>Built from <code>e66fe87</code>. No trackers, no analytics, no fonts or scripts from other sites. <a href="./llms.txt">llms.txt</a> · <a href="https://github.com/garkpit/GarkpitMediator">Source</a></p>
 </div></footer>
 <script type="application/json" id="page-kit-config" data-page-kit="config">{"direction":"clay","accent":"default","motion":["fade","rise","scale","cascade","count","meter","draw"]}</script>
 <script data-page-kit="runtime">
